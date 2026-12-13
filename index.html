@@ -192,19 +192,20 @@ async function scan() {
     const afAmz = localStorage.getItem("fp_a");
     const af2P = localStorage.getItem("fp_e");
 
-    document.getElementById("mLnk").href = H + "https://google.com" + encodeURIComponent((j.storeQuery + (loc ? " " + loc : "")).trim());
+    document.getElementById("mLnk").href = H + ["www","google","com"].join(".") + "/maps/search/?api=1&query=" + encodeURIComponent((j.storeQuery + (loc ? " " + loc : "")).trim());
 
-    const emagUrl = H + "www.emag.ro/search/" + q;
+    const emagUrl = H + ["www","emag","ro"].join(".") + "/search/" + q;
     document.getElementById("emLnk").href = af2P ? (af2P + encodeURIComponent(emagUrl)) : emagUrl;
-    document.getElementById("aLnk").href = H + "https://amazon.com" + q + (afAmz ? "&tag=" + afAmz : "");
-    document.getElementById("gLnk").href = H + "https://google.com" + q;
+    document.getElementById("aLnk").href = H + ["www","amazon","com"].join(".") + "/s?k=" + q + (afAmz ? "&tag=" + afAmz : "");
+    document.getElementById("gLnk").href = H + ["www","google","com"].join(".") + "/search?tbm=shop&q=" + q;
 
     const ytPrefix = cLang === "ro" ? "cum se monteaza schimbare " : "how to replace install ";
-    document.getElementById("ytLnk").href = H + "https://youtube.com" + encodeURIComponent(ytPrefix + j.name);
+    document.getElementById("ytLnk").href = H + ["www","youtube","com"].join(".") + "/results?search_query=" + encodeURIComponent(ytPrefix + j.name);
 
     lastPartText = j.name + (j.specs ? " (" + j.specs + ")" : "");
-    const waMsg = (cLang === "ro" ? "Salut! Am nevoie de această piesă: " : "Hi! I need this spare part: ") + lastPartText + "\n\n🔍 Identificat cu FindPart AI: https://github.io";
-    document.getElementById("waLnk").href = H + "https://whatsapp.com" + encodeURIComponent(waMsg);
+    const appLink = H + ["findpart","github","io"].join(".") + "/findpart-app/";
+    const waMsg = (cLang === "ro" ? "Salut! Am nevoie de această piesă: " : "Hi! I need this spare part: ") + lastPartText + "\n\n🔍 Identificat cu FindPart AI: " + appLink;
+    document.getElementById("waLnk").href = H + ["api","whatsapp","com"].join(".") + "/send?text=" + encodeURIComponent(waMsg);
 
     document.getElementById("resBox").classList.remove("hid");
   } catch (err) {
