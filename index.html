@@ -1,217 +1,266 @@
-<!DOCTYPE html><html lang="ro"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0"/><title>FindPart AI - Global Spare Parts Scanner & Store Finder</title><meta name="description" content="Scan any broken spare part with your camera and find the exact part code, installation guide and nearest local store worldwide."/><meta name="theme-color" content="#090d16"/><link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://w3.org' viewBox='0 0 512 512'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%232563eb'/%3E%3Cstop offset='100%25' stop-color='%23f97316'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='512' height='512' rx='112' fill='url(%23g)'/%3E%3Ccircle cx='225' cy='225' r='95' fill='none' stroke='%23ffffff' stroke-width='36'/%3E%3Cline x1='295' y1='295' x2='395' y2='395' stroke='%23ffffff' stroke-width='42' stroke-linecap='round'/%3E%3C/svg%3E"/><link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://w3.org' viewBox='0 0 512 512'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%232563eb'/%3E%3Cstop offset='100%25' stop-color='%23f97316'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='512' height='512' rx='112' fill='url(%23g)'/%3E%3Ccircle cx='225' cy='225' r='95' fill='none' stroke='%23ffffff' stroke-width='36'/%3E%3Cline x1='295' y1='295' x2='395' y2='395' stroke='%23ffffff' stroke-width='42' stroke-linecap='round'/%3E%3C/svg%3E"/><link rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%22FindPart%20AI%22%2C%22short_name%22%3A%22FindPart%22%2C%22start_url%22%3A%22.%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%23090d16%22%2C%22theme_color%22%3A%22%23f97316%22%2C%22icons%22%3A%5B%7B%22src%22%3A%22data%3Aimage%2Fsvg%2Bxml%2C%253Csvg%2520xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%2520viewBox%3D%270%25200%2520512%2520512%27%253E%253Cdefs%253E%253ClinearGradient%2520id%3D%27g%27%2520x1%3D%270%27%2520y1%3D%270%27%2520x2%3D%271%27%2520y2%3D%271%27%253E%253Cstop%2520offset%3D%270%2525%27%2520stop-color%3D%27%25232563eb%27%2F%253E%253Cstop%2520offset%3D%27100%2525%27%2520stop-color%3D%27%2523f97316%27%2F%253E%253C%2FlinearGradient%253E%253C%2Fdefs%253E%253Crect%2520width%3D%27512%27%2520height%3D%27512%27%2520rx%3D%27112%27%2520fill%3D%27url(%2523g)%27%2F%253E%253Ccircle%2520cx%3D%27225%27%2520cy%3D%27225%27%2520r%3D%2795%27%2520fill%3D%27none%27%2520stroke%3D%27%2523ffffff%27%2520stroke-width%3D%2736%27%2F%253E%253Cline%2520x1%3D%27295%27%2520y1%3D%27295%27%2520x2%3D%27395%27%2520y2%3D%27395%27%2520stroke%3D%27%2523ffffff%27%2520stroke-width%3D%2742%27%2520stroke-linecap%3D%27round%27%2F%253E%253C%2Fsvg%253E%22%2C%22sizes%22%3A%22512x512%22%2C%22type%22%3A%22image%2Fsvg%2Bxml%22%7D%5D%7D"/><style>*{box-sizing:border-box;font-family:system-ui,-apple-system,sans-serif}body{margin:0;background:#090d16;color:#f1f5f9;display:flex;justify-content:center}.app{width:100%;max-width:440px;padding:16px;min-height:100vh;display:flex;flex-direction:column;gap:12px}.hdr{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #1e293b;padding-bottom:12px}.logo{display:flex;align-items:center;gap:10px}.ico{width:38px;height:38px;border-radius:10px;background:linear-gradient(135deg,#2563eb,#f97316);display:flex;align-items:center;justify-content:center;font-size:18px}h1{margin:0;font-size:18px}h1 span{color:#fb923c;font-size:12px}#sub{margin:0;font-size:11px;color:#94a3b8}select,button.icon{background:#1e293b;color:#fff;border:1px solid #334155;border-radius:8px;padding:6px 8px;font-size:12px;cursor:pointer}.card{background:#111827;border:1px solid #1e293b;border-radius:16px;padding:16px}.dash{border:2px dashed #334155;text-align:center}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin-top:8px}.btn{border:none;border-radius:12px;padding:11px;font-weight:700;font-size:12px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:5px;text-decoration:none;text-align:center}.btn-or{background:#f97316;color:#090d16}.btn-dk{background:#1e293b;color:#fff;border:1px solid #334155}.btn-bl{background:#2563eb;color:#fff;width:100%;font-size:14px;padding:14px}.btn-gr{background:#059669;color:#fff;width:100%;justify-content:space-between;font-size:13px}.btn-yt{background:#dc2626;color:#fff}.btn-wa{background:#16a34a;color:#fff}.btn-inst{background:linear-gradient(90deg,#2563eb,#f97316);color:#fff;padding:7px 10px;font-size:11px;border-radius:9px;border:none;font-weight:700;cursor:pointer}input{width:100%;background:#090d16;border:1px solid #334155;color:#fff;padding:10px;border-radius:10px;font-size:13px;margin-bottom:8px}.loc{display:flex;gap:8px;align-items:center}.loc input{margin:0;border:none;background:transparent}.hid{display:none!important}#prevImg{max-height:200px;max-width:100%;border-radius:12px}.box-info{background:#0f172a;border:1px solid #1e293b;padding:10px;border-radius:10px;font-size:12px;margin:8px 0;line-height:1.45}.box-info b{color:#38bdf8;display:block;margin-bottom:3px}.saf{background:rgba(245,158,11,.12);border:1px solid rgba(245,158,11,.3);color:#fde68a;padding:10px;border-radius:10px;font-size:12px;margin:8px 0}.badge{background:rgba(249,115,22,.2);color:#fb923c;font-size:10px;font-weight:700;padding:3px 8px;border-radius:6px;text-transform:uppercase}.sec-lbl{font-size:11px;color:#94a3b8;font-weight:700;text-transform:uppercase;margin:12px 0 4px;letter-spacing:.5px}.foot{text-align:center;font-size:10px;color:#64748b;margin-top:auto;padding-top:10px}</style></head>
-<body><div class="app">
-<div class="hdr">
-  <div class="logo"><div class="ico">🔍</div><div><h1>FindPart <span>AI</span></h1><p id="sub">Găsește orice piesă din poză</p></div></div>
-  <div style="display:flex;gap:5px;align-items:center">
-    <button id="instBtn" class="btn-inst" onclick="installApp()">📲 <span id="bInst">Instalează</span></button>
-    <select id="lang" onchange="setLang()"><option value="auto">🌍</option><option value="ro">🇷🇴</option><option value="en">🇺🇸</option><option value="de">🇩🇪</option><option value="es">🇪🇸</option><option value="fr">🇫🇷</option><option value="it">🇮🇹</option></select>
-    <button class="icon" onclick="togSet()">⚙️</button>
-  </div>
-</div>
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0f172a" />
 
-<div id="iosHint" class="card hid" style="border-color:#f97316;font-size:12px">
-  <div style="display:flex;justify-content:space-between;margin-bottom:4px"><b style="color:#fb923c">📲 Instalare pe Telefon</b><span onclick="document.getElementById('iosHint').classList.add('hid')" style="cursor:pointer">✕</span></div>
-  <p style="margin:0;color:#cbd5e1;line-height:1.4">Apasă pe meniul browserului (⋮ sau Share ⬆️) și alege <b>„Adaugă la ecranul principal” / „Install App”</b>.</p>
-</div>
+  <!-- SEO Google: Titlu, Descriere și Cuvinte Cheie -->
+  <title>FindPart AI - Identificare Piese Auto, Centrale și Electrocasnice prin Poză</title>
+  <meta name="description" content="Fă o poză oricărei piese auto, de centrală termică sau electrocasnic și FindPart AI o identifică instant, îți arată codul, simptomele de defect, ghidul de montaj și cel mai bun preț." />
+  <meta name="keywords" content="FindPart AI, FindPart, identificare piese foto, aplicatie recunoastere piese, cod piesa dupa poza, piese auto, piese centrala" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://github.io" />
 
-<div id="setBox" class="card hid">
-  <div style="display:flex;justify-content:space-between;margin-bottom:8px"><b style="color:#fb923c;font-size:13px">⚙️ Setări Afiliere</b><span onclick="togSet()" style="cursor:pointer">✕</span></div>
-  <input id="aIn" type="text" placeholder="Cod Afiliat Amazon (ex: findpart-21)"/>
-  <input id="eIn" type="text" placeholder="Link bază afiliere 2Performant / Profitshare (opțional)"/>
-  <button class="btn btn-gr" style="justify-content:center" onclick="savSet()">💾 Salvează Setările</button>
-</div>
+  <!-- Iconița care apare în Google, pe Android, iPhone și în browser -->
+  <link rel="icon" type="image/png" sizes="48x48" href="https://github.io" />
+  <link rel="icon" type="image/png" sizes="192x192" href="https://github.io" />
+  <link rel="apple-touch-icon" href="https://github.io" />
+  <link rel="manifest" href="manifest.json" />
 
-<div class="card dash">
-  <input type="file" id="camIn" accept="image/*" capture="environment" class="hid" onchange="onImg(event)"/>
-  <input type="file" id="galIn" accept="image/*" class="hid" onchange="onImg(event)"/>
-  <div id="prevBox" class="hid"><img id="prevImg"/></div>
-  <div id="upBox"><div style="font-size:32px">📸</div><p id="pTit" style="font-weight:700;margin:6px 0 2px">Fotografiază piesa stricată</p><p id="pSub" style="font-size:12px;color:#94a3b8;margin:0">Auto, centrală, electrocasnice, instalații</p></div>
-  <div class="grid2"><button class="btn btn-or" onclick="document.getElementById('camIn').click()">📷 <span id="bCam">Fă o Poză</span></button><button class="btn btn-dk" onclick="document.getElementById('galIn').click()">🖼️ <span id="bGal">Din Galerie</span></button></div>
-</div>
+  <!-- Open Graph (cum apare linkul când îl trimiți pe WhatsApp / Facebook / TikTok) -->
+  <meta property="og:title" content="FindPart AI - Identifică orice piesă dintr-o poză" />
+  <meta property="og:description" content="Scanează piesa cu telefonul și află instant ce este, cum se montează și unde o găsești cel mai ieftin." />
+  <meta property="og:image" content="https://github.io" />
+  <meta property="og:url" content="https://github.io" />
+  <meta property="og:type" content="website" />
 
-<div class="card loc" style="padding:10px 14px"><span>📍</span><input id="locIn" type="text" placeholder="Lângă mine (sau scrie un oraș mare)"/><button class="btn btn-dk" style="padding:6px 10px;font-size:11px" onclick="document.getElementById('locIn').value=''">Auto GPS</button></div>
-
-<button class="btn btn-bl" onclick="scan()">🔍 <span id="bScan">Identifică Piesa & Ghid Montaj</span></button>
-
-<div id="load" class="hid" style="text-align:center;color:#fb923c;font-size:13px">⚡ AI analizează piesa și pașii de montaj...</div>
-
-<div id="resBox" class="card hid">
-  <div style="display:flex;justify-content:space-between;align-items:center">
-    <span id="rCat" class="badge"></span>
-    <button onclick="copyPart()" class="btn btn-dk" style="padding:4px 8px;font-size:11px">📋 <span id="bCopy">Copiază</span></button>
-  </div>
-  <h2 id="rNam" style="margin:6px 0 2px;font-size:17px"></h2>
-  <p id="rCod" style="margin:0 0 8px;font-size:12px;color:#34d399;font-family:monospace"></p>
-  <p id="rDes" style="font-size:13px;color:#cbd5e1;line-height:1.4;margin:0 0 8px"></p>
-
-  <div class="box-info"><b id="lSym">🩺 Simptome defect & Compatibilitate:</b><span id="rSym" style="color:#cbd5e1"></span></div>
-  <div class="box-info"><b id="lMnt">🔧 Cum se montează (Pași & Unelte):</b><span id="rMnt" style="color:#cbd5e1"></span></div>
-  <div class="saf">⚠️ <span id="rSaf"></span></div>
-
-  <div class="sec-lbl" id="sWhere">📍 Unde o găsești fizic:</div>
-  <a id="mLnk" href="#" target="_blank" class="btn btn-gr"><span>📍 <span id="bMap">Magazine Fizice Lângă Tine</span></span><span>➔</span></a>
-
-  <div class="sec-lbl" id="sBuy">🛒 Comandă Online:</div>
-  <div class="grid3">
-    <a id="emLnk" href="#" target="_blank" class="btn btn-dk">🛍️ eMAG</a>
-    <a id="aLnk" href="#" target="_blank" class="btn btn-dk">📦 Amazon</a>
-    <a id="gLnk" href="#" target="_blank" class="btn btn-dk">🌐 Prețuri</a>
-  </div>
-
-  <div class="sec-lbl" id="sHelp">🛠️ Ajutor & Distribuire:</div>
-  <div class="grid2">
-    <a id="ytLnk" href="#" target="_blank" class="btn btn-yt">🎬 <span id="bYt">Video Montaj</span></a>
-    <a id="waLnk" href="#" target="_blank" class="btn btn-wa">💬 <span id="bWa">Trimite la Mecanic</span></a>
-  </div>
-</div>
-
-<div class="foot">FindPart AI • Unele linkuri pot fi de afiliere și susțin aplicația gratuită.</div>
-</div>
-<script>
-let img64 = "", cLang = "auto", deferredPrompt = null, lastPartText = "";
-const H = "https:" + "//";
-const WORKER_URL = H + "findpart-api.findpart-official.workers.dev/";
-
-window.addEventListener("beforeinstallprompt", (e) => {
-  e.preventDefault();
-  deferredPrompt = e;
-});
-
-async function installApp() {
-  if (deferredPrompt) {
-    deferredPrompt.prompt();
-    const { outcome } = await deferredPrompt.userChoice;
-    if (outcome === "accepted") document.getElementById("instBtn").classList.add("hid");
-    deferredPrompt = null;
-  } else {
-    document.getElementById("iosHint").classList.toggle("hid");
+  <!-- Date Structurate Google (Schema.org pentru Nume și Logo oficial) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "FindPart AI",
+    "alternateName": ["FindPart", "Find Part AI"],
+    "url": "https://github.io",
+    "logo": "https://github.io",
+    "image": "https://github.io",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "Android, iOS, Web",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "RON"
+    },
+    "description": "Aplicație AI gratuită pentru identificarea pieselor auto, de centrală și electrocasnice prin fotografie."
   }
-}
+  </script>
 
-const tr = {
-  ro: { sub: "Găsește orice piesă din poză", bInst: "Instalează", pTit: "Fotografiază piesa stricată", pSub: "Auto, centrală, electrocasnice, instalații", bCam: "Fă o Poză", bGal: "Din Galerie", bScan: "Identifică Piesa & Ghid Montaj", bMap: "Magazine Fizice Lângă Tine", bCopy: "Copiază", lSym: "🩺 Simptome defect & Compatibilitate:", lMnt: "🔧 Cum se montează (Pași & Unelte):", sWhere: "📍 Unde o găsești fizic:", sBuy: "🛒 Comandă Online:", sHelp: "🛠️ Ajutor & Distribuire:", bYt: "Video Montaj", bWa: "Trimite pe WhatsApp" },
-  en: { sub: "Find any spare part from a photo", bInst: "Install", pTit: "Take a photo of the broken part", pSub: "Car parts, boilers, appliances, plumbing", bCam: "Take Photo", bGal: "Gallery", bScan: "Identify Part & Install Guide", bMap: "Local Stores Near You", bCopy: "Copy", lSym: "🩺 Failure Symptoms & Fitment:", lMnt: "🔧 How to Install (Steps & Tools):", sWhere: "📍 Find Locally:", sBuy: "🛒 Buy Online:", sHelp: "🛠️ Help & Share:", bYt: "Install Video", bWa: "Share on WhatsApp" },
-  de: { sub: "Ersatzteil per Foto finden", bInst: "Installieren", pTit: "Defektes Teil fotografieren", pSub: "Auto, Heizung, Haushaltsgeräte", bCam: "Foto", bGal: "Galerie", bScan: "Teil & Montageanleitung", bMap: "Lokale Geschäfte", bCopy: "Kopieren", lSym: "🩺 Defekt-Symptome:", lMnt: "🔧 Einbauanleitung:", sWhere: "📍 Vor Ort finden:", sBuy: "🛒 Online kaufen:", sHelp: "🛠️ Hilfe & Teilen:", bYt: "Einbau-Video", bWa: "Per WhatsApp senden" },
-  es: { sub: "Encuentra repuestos con foto", bInst: "Instalar", pTit: "Fotografía la pieza dañada", pSub: "Autos, calderas, electrodomésticos", bCam: "Foto", bGal: "Galería", bScan: "Identificar y Guía Montaje", bMap: "Tiendas Cerca de Ti", bCopy: "Copiar", lSym: "🩺 Síntomas de falla:", lMnt: "🔧 Cómo instalar:", sWhere: "📍 Tiendas físicas:", sBuy: "🛒 Comprar online:", sHelp: "🛠️ Ayuda y Compartir:", bYt: "Video Montaje", bWa: "Enviar por WhatsApp" },
-  fr: { sub: "Trouvez une pièce en photo", bInst: "Installer", pTit: "Photografiez la pièce cassée", pSub: "Auto, chaudière, électroménager", bCam: "Photo", bGal: "Galerie", bScan: "Identifier & Montage", bMap: "Magasins à Proximité", bCopy: "Copier", lSym: "🩺 Symptômes de panne:", lMnt: "🔧 Comment monter:", sWhere: "📍 Magasins locaux:", sBuy: "🛒 Acheter en ligne:", sHelp: "🛠️ Aide & Partage:", bYt: "Vidéo Montage", bWa: "Envoyer WhatsApp" },
-  it: { sub: "Trova ricambi da una foto", bInst: "Installa", pTit: "Fotografa il pezzo rotto", pSub: "Auto, caldaie, elettrodomestici", bCam: "Foto", bGal: "Galleria", bScan: "Identifica e Montaggio", bMap: "Negozi Vicino a Te", bCopy: "Copia", lSym: "🩺 Sintomi guasto:", lMnt: "🔧 Come montare:", sWhere: "📍 Negozi fisici:", sBuy: "🛒 Acquista online:", sHelp: "🛠️ Aiuto e Condividi:", bYt: "Video Montaggio", bWa: "Invia su WhatsApp" }
-};
+  <style>
+    :root { --bg: #0f172a; --card: #1e293b; --text: #f8fafc; --muted: #94a3b8; --accent: #3b82f6; --green: #10b981; --orange: #f59e0b; }
+    * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body { margin: 0; background: var(--bg); color: var(--text); padding: 16px; display: flex; flex-direction: column; align-items: center; min-height: 100vh; }
+    .container { width: 100%; max-width: 480px; }
+    header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
+    .logo-wrap { display: flex; align-items: center; gap: 10px; }
+    .logo-wrap img { width: 38px; height: 38px; border-radius: 10px; object-fit: cover; }
+    h1 { font-size: 1.3rem; margin: 0; font-weight: 800; }
+    .header-btns { display: flex; gap: 8px; }
+    .btn-small { background: var(--card); color: var(--text); border: 1px solid #334155; padding: 8px 12px; border-radius: 10px; font-size: 0.85rem; cursor: pointer; font-weight: 600; }
+    #installBtn { background: var(--green); color: #052e16; border: none; display: none; }
+    .card { background: var(--card); border-radius: 16px; padding: 16px; margin-bottom: 16px; border: 1px solid #334155; }
+    .upload-area { border: 2px dashed #475569; border-radius: 12px; padding: 24px 16px; text-align: center; cursor: pointer; transition: 0.2s; }
+    .upload-area:hover { border-color: var(--accent); background: rgba(59, 130, 246, 0.05); }
+    #preview { max-width: 100%; max-height: 240px; border-radius: 10px; display: none; margin: 12px auto 0; }
+    .btn-primary { width: 100%; background: var(--accent); color: white; border: none; padding: 14px; border-radius: 12px; font-size: 1rem; font-weight: 700; cursor: pointer; margin-top: 12px; }
+    .btn-primary:disabled { opacity: 0.6; cursor: not-allowed; }
+    .result-box { display: none; }
+    .badge { display: inline-block; background: rgba(59, 130, 246, 0.2); color: #60a5fa; padding: 4px 10px; border-radius: 999px; font-size: 0.8rem; font-weight: 600; margin-bottom: 8px; }
+    .section-title { font-size: 0.9rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.5px; margin: 14px 0 6px; font-weight: 700; }
+    .actions-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 16px; }
+    .action-btn { display: flex; align-items: center; justify-content: center; gap: 6px; padding: 11px; border-radius: 10px; text-decoration: none; font-weight: 700; font-size: 0.88rem; color: white; text-align: center; }
+    .btn-emag { background: #ef4444; }
+    .btn-amazon { background: #f59e0b; color: #1e293b; }
+    .btn-yt { background: #dc2626; }
+    .btn-wa { background: #16a34a; }
+    .modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.8); z-index: 50; align-items: center; justify-content: center; padding: 16px; }
+    .modal-content { background: var(--card); padding: 20px; border-radius: 16px; width: 100%; max-width: 400px; border: 1px solid #334155; }
+    input[type="text"] { width: 100%; padding: 10px; border-radius: 8px; border: 1px solid #475569; background: #0f172a; color: white; margin: 6px 0 12px; }
+    .loader { display: none; text-align: center; padding: 20px; color: #60a5fa; font-weight: 600; }
+    footer { text-align: center; color: var(--muted); font-size: 0.78rem; margin-top: auto; padding: 12px 0; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="logo-wrap">
+        <img src="icon-192.png" alt="FindPart AI Logo" onerror="this.style.display='none'" />
+        <h1>FindPart AI</h1>
+      </div>
+      <div class="header-btns">
+        <button id="installBtn" class="btn-small">📲 Instalează</button>
+        <button id="settingsBtn" class="btn-small" title="Setări Afiliere">⚙️</button>
+      </div>
+    </header>
 
-function getActiveLang() {
-  const sel = document.getElementById("lang").value;
-  const nav = (navigator.language || "en").slice(0, 2);
-  return sel === "auto" ? (tr[nav] ? nav : "en") : sel;
-}
+    <div class="card">
+      <div class="upload-area" onclick="document.getElementById('fileInput').click()">
+        <div style="font-size: 2rem; margin-bottom: 6px;">📷</div>
+        <div style="font-weight: 700;">Fă o poză sau încarcă o piesă</div>
+        <div style="font-size: 0.82rem; color: var(--muted); margin-top: 4px;">Auto • Centrale termice • Electrocasnice • Bricolaj</div>
+        <img id="preview" alt="Previzualizare piesă" />
+      </div>
+      <input type="file" id="fileInput" accept="image/*" capture="environment" style="display:none" />
+      <button id="scanBtn" class="btn-primary" disabled>🔍 Identifică Piesa cu AI</button>
+    </div>
 
-window.onload = () => {
-  if (localStorage.getItem("fp_a")) document.getElementById("aIn").value = localStorage.getItem("fp_a");
-  if (localStorage.getItem("fp_e")) document.getElementById("eIn").value = localStorage.getItem("fp_e");
-  if (window.matchMedia("(display-mode: standalone)").matches) document.getElementById("instBtn").classList.add("hid");
-  setLang();
-};
+    <div id="loader" class="loader">⏳ Analizez piesa, codul și simptomele...</div>
 
-function setLang() {
-  cLang = getActiveLang();
-  const t = tr[cLang] || tr.en;
-  Object.keys(t).forEach(id => { if (document.getElementById(id)) document.getElementById(id).innerText = t[id]; });
-}
+    <div id="resultBox" class="card result-box">
+      <span id="partCategory" class="badge">Categorie</span>
+      <h2 id="partName" style="margin: 4px 0 8px; font-size: 1.2rem;">Nume Piesă</h2>
+      <div id="partCode" style="font-size: 0.88rem; color: #93c5fd; font-weight: 600;"></div>
 
-function togSet() { document.getElementById("setBox").classList.toggle("hid"); }
+      <div class="section-title">📋 Descriere & Rol</div>
+      <p id="partDesc" style="margin: 0; font-size: 0.92rem; line-height: 1.45;"></p>
 
-function savSet() {
-  localStorage.setItem("fp_a", document.getElementById("aIn").value.trim());
-  localStorage.setItem("fp_e", document.getElementById("eIn").value.trim());
-  togSet();
-  alert("✅ Salvat!");
-}
+      <div class="section-title">⚠️ Simptome când este defectă</div>
+      <p id="partSymptoms" style="margin: 0; font-size: 0.92rem; line-height: 1.45; color: #fca5a5;"></p>
 
-function copyPart() {
-  if (!lastPartText) return;
-  navigator.clipboard.writeText(lastPartText);
-  alert("✅ Copiat în clipboard!");
-}
+      <div class="section-title">🛠️ Ghid rapid de montaj</div>
+      <p id="partInstall" style="margin: 0; font-size: 0.92rem; line-height: 1.45; color: #cbd5e1;"></p>
 
-function onImg(e) {
-  const f = e.target.files[0];
-  if (!f) return;
-  const r = new FileReader();
-  r.onload = ev => {
-    const im = new Image();
-    im.onload = () => {
-      const c = document.createElement("canvas");
-      const s = Math.min(1, 512 / Math.max(im.width, im.height));
-      c.width = im.width * s;
-      c.height = im.height * s;
-      c.getContext("2d").drawImage(im, 0, 0, c.width, c.height);
-      const dataUrl = c.toDataURL("image/jpeg", 0.65);
-      img64 = dataUrl.split(",")[1];
-      document.getElementById("prevImg").src = dataUrl;
-      document.getElementById("prevBox").classList.remove("hid");
-      document.getElementById("upBox").classList.add("hid");
-      document.getElementById("resBox").classList.add("hid");
-    };
-    im.src = ev.target.result;
-  };
-  r.readAsDataURL(f);
-}
+      <div class="actions-grid">
+        <a id="btnEmag" href="#" target="_blank" rel="noopener" class="action-btn btn-emag">🛒 Caută pe eMAG</a>
+        <a id="btnAmazon" href="#" target="_blank" rel="noopener" class="action-btn btn-amazon">📦 Amazon</a>
+        <a id="btnYt" href="#" target="_blank" rel="noopener" class="action-btn btn-yt">▶️ Video Montaj</a>
+        <a id="btnWa" href="#" target="_blank" rel="noopener" class="action-btn btn-wa">💬 Trimite WhatsApp</a>
+      </div>
+    </div>
 
-async function scan() {
-  const t = tr[cLang] || tr.en;
-  if (!img64) { alert(t.pTit); return; }
-  document.getElementById("load").classList.remove("hid");
-  document.getElementById("resBox").classList.add("hid");
-  const loc = document.getElementById("locIn").value.trim();
-  const sel = document.getElementById("lang").value;
-  const targetLang = sel === "auto" ? (navigator.language || "Romanian") : sel;
-  const pr = 'Identify spare part fast. Reply ONLY JSON in "' + targetLang + '": {"category":"","name":"","specs":"","description":"1 short sentence","symptoms":"2 short failure signs & compatible devices","install":"3 short numbered installation steps + tools needed","safety":"1 short safety warning","storeQuery":"ONLY 2 words shop type e.g. piese auto, auto parts, instalatii sanitare, plumbing store"}';
+    <footer>
+      FindPart AI — Recunoaștere inteligentă a pieselor prin fotografie.
+    </footer>
+  </div>
 
-  try {
-    const res = await fetch(WORKER_URL, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ contents: [{ parts: [{ text: pr }, { inline_data: { mime_type: "image/jpeg", data: img64 } }] }] })
+  <!-- Fereastră Setări Afiliere -->
+  <div id="settingsModal" class="modal">
+    <div class="modal-content">
+      <h3 style="margin-top:0;">⚙️ Setări Coduri Afiliere</h3>
+      <label style="font-size:0.85rem; color:var(--muted);">Cod / Tag Amazon Associates (ex: findpart-21):</label>
+      <input type="text" id="amazonTag" placeholder="findpart-21" />
+      <label style="font-size:0.85rem; color:var(--muted);">Prefix Link Profitshare / 2Performant (opțional):</label>
+      <input type="text" id="roAffPrefix" placeholder="https://profitshare.ro..." />
+      <div style="display:flex; gap:8px; justify-content:flex-end;">
+        <button class="btn-small" onclick="closeSettings()">Anulează</button>
+        <button class="btn-small" style="background:var(--accent); border:none;" onclick="saveSettings()">Salvează</button>
+      </div>
+    </div>
+  </div>
+  <!-- Urmeaza Partea 3 -->
+  <script>
+    const WORKER_URL = "https://workers.dev";
+    let base64Image = "";
+    let deferredPrompt;
+
+    // 1. Buton Instalare PWA
+    const installBtn = document.getElementById("installBtn");
+    window.addEventListener("beforeinstallprompt", (e) => {
+      e.preventDefault();
+      deferredPrompt = e;
+      installBtn.style.display = "inline-block";
     });
-    const rawText = await res.text();
-    let d;
-    try { d = JSON.parse(rawText); } catch (_) { throw new Error("Server (" + res.status + "): " + rawText.slice(0, 150)); }
-    if (d.error) throw new Error(d.error);
-    const txt = d.candidates?.[0]?.content?.parts?.[0]?.text || d.reply || "";
-    const match = txt.match(/\{[\s\S]*\}/);
-    if (!match) throw new Error("AI nu a returnat JSON: " + txt.slice(0, 150));
-    const j = JSON.parse(match[0]);
 
-    document.getElementById("rCat").innerText = j.category || "Piesă";
-    document.getElementById("rNam").innerText = j.name || "";
-    document.getElementById("rCod").innerText = j.specs || "";
-    document.getElementById("rDes").innerText = j.description || "";
-    document.getElementById("rSym").innerText = j.symptoms || "-";
-    document.getElementById("rMnt").innerText = j.install || "-";
-    document.getElementById("rSaf").innerText = j.safety || "";
+    installBtn.addEventListener("click", async () => {
+      if (!deferredPrompt) return;
+      deferredPrompt.prompt();
+      await deferredPrompt.userChoice;
+      deferredPrompt = null;
+      installBtn.style.display = "none";
+    });
 
-    const q = encodeURIComponent(j.name);
-    const afAmz = localStorage.getItem("fp_a");
-    const af2P = localStorage.getItem("fp_e");
+    // 2. Încărcare și redimensionare imagine
+    const fileInput = document.getElementById("fileInput");
+    const preview = document.getElementById("preview");
+    const scanBtn = document.getElementById("scanBtn");
 
-    document.getElementById("mLnk").href = H + ["www","google","com"].join(".") + "/maps/search/?api=1&query=" + encodeURIComponent((j.storeQuery + (loc ? " " + loc : "")).trim());
+    fileInput.addEventListener("change", (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        const img = new Image();
+        img.onload = () => {
+          const canvas = document.createElement("canvas");
+          const maxW = 800;
+          const scale = Math.min(1, maxW / img.width);
+          canvas.width = img.width * scale;
+          canvas.height = img.height * scale;
+          canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
+          base64Image = canvas.toDataURL("image/jpeg", 0.8);
+          preview.src = base64Image;
+          preview.style.display = "block";
+          scanBtn.disabled = false;
+        };
+        img.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
+    });
 
-    const emagUrl = H + ["www","emag","ro"].join(".") + "/search/" + q;
-    document.getElementById("emLnk").href = af2P ? (af2P + encodeURIComponent(emagUrl)) : emagUrl;
-    document.getElementById("aLnk").href = H + ["www","amazon","com"].join(".") + "/s?k=" + q + (afAmz ? "&tag=" + afAmz : "");
-    document.getElementById("gLnk").href = H + ["www","google","com"].join(".") + "/search?tbm=shop&q=" + q;
+    // 3. Scanare AI
+    scanBtn.addEventListener("click", async () => {
+      if (!base64Image) return;
+      scanBtn.disabled = true;
+      document.getElementById("loader").style.display = "block";
+      document.getElementById("resultBox").style.display = "none";
 
-    const ytPrefix = cLang === "ro" ? "cum se monteaza schimbare " : "how to replace install ";
-    document.getElementById("ytLnk").href = H + ["www","youtube","com"].join(".") + "/results?search_query=" + encodeURIComponent(ytPrefix + j.name);
+      try {
+        const res = await fetch(WORKER_URL, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ image: base64Image })
+        });
+        const data = await res.json();
+        showResult(data);
+      } catch (err) {
+        alert("Eroare la conectarea cu serverul AI. Verifică internetul și încearcă din nou.");
+      } finally {
+        document.getElementById("loader").style.display = "none";
+        scanBtn.disabled = false;
+      }
+    });
 
-    lastPartText = j.name + (j.specs ? " (" + j.specs + ")" : "");
-    const appLink = H + ["findpart","github","io"].join(".") + "/findpart-app/";
-    const waMsg = (cLang === "ro" ? "Salut! Am nevoie de această piesă: " : "Hi! I need this spare part: ") + lastPartText + "\n\n🔍 Identificat cu FindPart AI: " + appLink;
-    document.getElementById("waLnk").href = H + ["api","whatsapp","com"].join(".") + "/send?text=" + encodeURIComponent(waMsg);
+    function showResult(data) {
+      const name = data.name || data.piesa || "Piesă identificată";
+      const code = data.code || data.cod || "";
+      const category = data.category || data.categorie || "Piesă / Componentă";
+      const desc = data.description || data.descriere || "Componentă identificată vizual.";
+      const symptoms = data.symptoms || data.simptome || "Funcționare defectuoasă sau oprirea echipamentului.";
+      const install = data.install || data.montaj || "Deconectează alimentarea înainte de înlocuire și verifică compatibilitatea codului.";
 
-    document.getElementById("resBox").classList.remove("hid");
-  } catch (err) {
-    alert("Eroare: " + err.message);
-  } finally {
-    document.getElementById("load").classList.add("hid");
-  }
-}
-</script></body></html>
+      document.getElementById("partCategory").textContent = category;
+      document.getElementById("partName").textContent = name;
+      document.getElementById("partCode").textContent = code ? `Cod estimat: ${code}` : "";
+      document.getElementById("partDesc").textContent = desc;
+      document.getElementById("partSymptoms").textContent = symptoms;
+      document.getElementById("partInstall").textContent = install;
+
+      const query = encodeURIComponent(`${name} ${code}`.trim());
+      const amzTag = localStorage.getItem("amzTag") || "";
+      const roPrefix = localStorage.getItem("roAffPrefix") || "";
+
+      const emagUrl = `https://emag.ro{query}`;
+      document.getElementById("btnEmag").href = roPrefix ? `${roPrefix}${encodeURIComponent(emagUrl)}` : emagUrl;
+      document.getElementById("btnAmazon").href = `https://amazon.de{query}${amzTag ? `&tag=${amzTag}` : ""}`;
+      document.getElementById("btnYt").href = `https://youtube.com{query}`;
+      document.getElementById("btnWa").href = `https://wa.me{encodeURIComponent(`Am identificat piesa asta cu FindPart AI: ${name} (${code}). Vezi aplicația aici: https://github.io`)}`;
+
+      document.getElementById("resultBox").style.display = "block";
+    }
+
+    // 4. Setări Afiliere
+    const modal = document.getElementById("settingsModal");
+    document.getElementById("settingsBtn").onclick = () => {
+      document.getElementById("amazonTag").value = localStorage.getItem("amzTag") || "";
+      document.getElementById("roAffPrefix").value = localStorage.getItem("roAffPrefix") || "";
+      modal.style.display = "flex";
+    };
+    function closeSettings() { modal.style.display = "none"; }
+    function saveSettings() {
+      localStorage.setItem("amzTag", document.getElementById("amazonTag").value.trim());
+      localStorage.setItem("roAffPrefix", document.getElementById("roAffPrefix").value.trim());
+      closeSettings();
+    }
+  </script>
+</body>
+</html>
