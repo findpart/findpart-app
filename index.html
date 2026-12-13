@@ -78,10 +78,18 @@ async function scan() {
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ contents: [{ parts: [{ text: pr }, { inline_data: { mime_type: "image/jpeg", data: img64 } }] }] })
     });
-    const d = await res.json();
+    const rawText = await res.text();
+    let d;
+    try {
+      d = JSON.parse(rawText);
+    } catch (_) {
+      throw new Error("Server (" + res.status + "): " + rawText.slice(0, 150));
+    }
     if (d.error) throw new Error(d.error);
     const txt = d.candidates?.[0]?.content?.parts?.[0]?.text || d.reply || "";
-    const j = JSON.parse(txt.match(/\{[\s\S]*\}/)[0]);
+    const match = txt.match(/\{[\s\S]*\}/);
+    if (!match) throw new Error("AI nu a returnat JSON: " + txt.slice(0, 150));
+    const j = JSON.parse(match[0]);
     document.getElementById("rCat").innerText = j.category;
     document.getElementById("rNam").innerText = j.name;
     document.getElementById("rCod").innerText = j.specs;
@@ -100,4 +108,3 @@ async function scan() {
   }
 }
 </script></body></html>
-
